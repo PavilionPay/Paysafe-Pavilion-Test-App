@@ -137,12 +137,22 @@ Things that are easy to get wrong:
 
 ## Run it
 
+### What you need before you start
+
+| From | What | Goes in |
+|---|---|---|
+| Paysafe | A TEST merchant account with VIP Preferred enabled for USD, where Checkout runs VIP Preferred itself (not handed off to the Pavilion SDK) | — |
+| Paysafe | That account's public (single-use token) API key | `PAYSAFE_PUBLIC_API_KEY` |
+| Paysafe | That account's private (server-to-server) API key | `PAYSAFE_PRIVATE_API_KEY` |
+| Paysafe | The VIP Preferred account ID, only if the merchant has more than one | `PAYSAFE_VIPP_ACCOUNT_ID` |
+| Pavilion | A VIP Preferred test consumer ID (or test patrons already enrolled) | `PAYSAFE_VIPP_CONSUMER_ID` |
+
 ### Requirements
 
 - A Mac with Xcode 15.3 or later (iOS 17.4 SDK). The app runs on iOS 17.0 or later.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
 - Python 3.10 or later (no packages to install)
-- Paysafe TEST credentials with VIP Preferred enabled, and a VIP Preferred test consumer ID from Pavilion
+- The Paysafe keys and Pavilion test consumer ID [listed above](#what-you-need-before-you-start)
 
 ### Steps
 
@@ -165,8 +175,8 @@ Things that are easy to get wrong:
    |---|---|
    | `PAYSAFE_PUBLIC_API_KEY` | Public (single-use token) key, as `username:password` or its base64 |
    | `PAYSAFE_PRIVATE_API_KEY` | Private (server-to-server) key, same format |
-   | `PAYSAFE_VIPP_CONSUMER_ID` | A VIP Preferred test consumer ID from Pavilion (used for the default patron) |
-   | `PAYSAFE_VIPP_ACCOUNT_ID` | Optional. Only needed if Paysafe set up more than one VIP Preferred account |
+   | `PAYSAFE_VIPP_CONSUMER_ID` | The default test patron's 9-digit SSN. VIP Preferred finds the patron's account by it; it is not a VIP account or card number. Use a test value from Pavilion, never a real SSN |
+   | `PAYSAFE_VIPP_ACCOUNT_ID` | Optional. The ID of your **merchant** account at Paysafe that processes VIP Preferred, not a patron's account. Only needed if Paysafe set up more than one VIP Preferred account for USD; ask Paysafe for it |
 
    Leave `PAYSAFE_ENVIRONMENT=TEST`. The `PAYSAFE_TEST_*` lines are optional overrides for the default patron's
    placeholder name and address, and `PORT` (default `8080`) sets the server port.
